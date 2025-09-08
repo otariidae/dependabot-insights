@@ -262,7 +262,7 @@ function calculateStatistics(
   return stats;
 }
 
-function displayResults(directoryStats: DirectoryStatsCombination[]): void {
+export function displayResults(directoryStats: DirectoryStatsCombination[]): void {
   // Output CSV header
   console.log("directory,update-type,dependency-type,count");
 
@@ -272,24 +272,4 @@ function displayResults(directoryStats: DirectoryStatsCombination[]): void {
       `${stat.directory},${stat.updateType},${stat.dependencyType},${stat.count}`,
     );
   }
-}
-
-async function main() {
-  const githubToken = process.env.LOCAL_GITHUB_ACCESS_TOKEN;
-  if (!githubToken) {
-    throw new Error("LOCAL_GITHUB_ACCESS_TOKEN is not set");
-  }
-  const directoryStats = await analyzePRs({
-    githubToken,
-    owner: "example",
-    repo: "example",
-    count: 1,
-  });
-
-  // Output results
-  displayResults(directoryStats);
-}
-
-if (require.main === module) {
-  main();
 }
